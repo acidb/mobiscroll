@@ -466,6 +466,7 @@ export class PopupBase extends BaseComponent<MbscPopupOptions, MbscPopupState> {
    *
    * @method javascript
    * @method jquery
+   * @method angular
    */
   public open() {
     if (!this._isOpen) {
@@ -480,6 +481,7 @@ export class PopupBase extends BaseComponent<MbscPopupOptions, MbscPopupState> {
    *
    * @method javascript
    * @method jquery
+   * @method angular
    */
   public close() {
     this._close();

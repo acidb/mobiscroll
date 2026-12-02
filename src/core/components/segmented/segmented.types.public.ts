@@ -7,10 +7,28 @@ export interface MbscSegmentedOptions extends IBaseProps {
    */
   ariaLabel?: string;
   /**
+   * Specifies the checked state of the segmented button.
+   * When set, the segmented button is controlled: its state changes only when this option is updated,
+   * e.g. from a change event handler.
+   * @nonAngularText Use the [defaultChecked](#opt-defaultChecked) option to specify the initial state of an uncontrolled segmented button.
+   * @defaultValue undefined
+   * @option react
+   * @option angular
+   */
+  checked?: boolean;
+  /**
    * Specifies the predefined color of the segmented button.
    * @defaultValue undefined
    */
   color?: 'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'dark' | 'light';
+  /**
+   * Specifies the initial checked state of an uncontrolled segmented button.
+   * Use the [checked](#opt-checked) option to control the state.
+   * @defaultValue false
+   * @option react
+   * @option vue
+   */
+  defaultChecked?: boolean;
   /**
    * Specifies the description text of the segmented button.
    * @defaultValue undefined
@@ -54,10 +72,6 @@ export interface MbscSegmentedOptions extends IBaseProps {
    */
   startIcon?: any;
 
-  /** @hidden */
-  checked?: boolean;
-  /** @hidden */
-  defaultChecked?: boolean;
   /** @hidden */
   endIconSrc?: string;
   /** @hidden */

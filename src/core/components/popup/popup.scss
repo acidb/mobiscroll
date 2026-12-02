@@ -361,6 +361,39 @@
     -webkit-overflow-scrolling: touch;
   }
 
+  // Scroll fades: a sticky line at the top and bottom edge, its shadow fades the content out into the popup background,
+  // shown when there is more content in that direction
+  @supports (animation-timeline: scroll()) {
+    .mbsc-popup-content::before,
+    .mbsc-popup-content::after {
+      content: '';
+      display: block;
+      position: sticky;
+      z-index: 10; // above the positioned form elements in the content (buttons, inputs, switches)
+      top: 0;
+      bottom: 0;
+      opacity: 0;
+      pointer-events: none;
+      color: var(--mbsc-popup-bg-color);
+      // Longhands, not the shorthand: it resets animation-timeline, and the minifier sorts the declarations
+      animation-name: mbsc-fade-in;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll();
+      animation-range: 0 1em;
+    }
+
+    .mbsc-popup-content::before {
+      box-shadow: 0 -2em 1em 3em;
+    }
+
+    .mbsc-popup-content::after {
+      box-shadow: 0 2em 1em 3em;
+      animation-name: mbsc-fade-out;
+      animation-range: calc(100% - 1em) 100%;
+    }
+  }
+
   .mbsc-popup-padding {
     padding: 1em;
   }

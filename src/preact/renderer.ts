@@ -5,6 +5,8 @@ import { PureComponent } from './pure';
 
 export { createContext, createElement, Fragment, render, PureComponent };
 
+/** The value of the inert attribute (differs in React). */
+export const INERT = true;
 export const isPreact = true;
 export const isVue = false;
 export const ON_ANIMATION_END = 'onAnimationEnd';

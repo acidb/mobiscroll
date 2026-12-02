@@ -10,6 +10,11 @@ Each product adheres to [Semantic Versioning](https://semver.org/).
 
 ## Mobiscroll UI
 
+### [6.3.0] - 2026-12-01
+
+Swipe navigation for Agenda, Scheduler and Timeline, calendar view sidebars and hidden days, popup scroll fade, and AnalogJS, Scheduler and Timeline navigation, and Angular popup fixes.
+[Full release notes](https://mobiscroll.com/releases#v6.3.0).
+
 ### [6.2.1] - 2026-11-22
 
 Scheduler and Timeline drag & drop, timezone, and range fixes, a ResizeObserver sizing fix, and Vue and Angular fixes.
@@ -61,6 +66,16 @@ Major release: API improvements, theme rewrites, CSS variables, and scheduler vi
 [Full release notes](https://mobiscroll.com/releases#v6.0.0).
 
 ## Mobiscroll Connect API
+
+### [1.7.1] - 2026-12-02
+
+Event writes and webhooks for a second Microsoft account, faster webhook subscription recovery, clearer Microsoft sign-in and permission errors, and read-only scope fixes.
+[Full release notes](https://mobiscroll.com/releases/connect#api-v1.7.1).
+
+### [1.7.0] - 2026-11-24
+
+Events by ID and deleted occurrences in event lists, per-subscription Google series webhook delivery, and sign-in session expiry, paging and Connect page theming fixes.
+[Full release notes](https://mobiscroll.com/releases/connect#api-v1.7.0).
 
 ### [1.6.1] - 2026-11-11
 

@@ -343,7 +343,9 @@ export class MbscPopup extends PopupBase {
   }
 
   protected _onClosed() {
-    // Put the markup back to it's original place
+    // Put the markup back to it's original place.
+    // Hide it first: the move restarts the close animation, and the wrapper is only removed at the next change detection.
+    this._wrapper.classList.add('mbsc-popup-hidden');
     this._ph.parentNode.replaceChild(this._wrapper, this._ph);
     this._ph = null;
     super._onClosed();
