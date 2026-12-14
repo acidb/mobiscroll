@@ -1,5 +1,12 @@
 import { IBaseProps } from '../../base';
 
+/**
+ * @nativeNote
+ * Each segment is a native `<input>`: a radio when `select` is `'single'`, a checkbox when it's `'multiple'`.
+ * Read the `checked` property of the inputs and listen to their `change` event.
+ * To select a segment from code, set `checked` on its [instance](../core-concepts/instance#the-getinst-method), not on the input. Setting
+ * it doesn't trigger `change`. See [Value binding](#value-binding).
+ */
 export interface MbscSegmentedOptions extends IBaseProps {
   /**
    * Specifies the accessible name of the segmented button. Recommended for icon-only buttons.

@@ -68,8 +68,12 @@ export class Base<PropsType, StateType> {
     }
   }
 
-  /** @hidden */
-  public _safeHtml(html: string): string {
+  /**
+   * Wraps an HTML string for the framework's raw HTML binding. It does not sanitize anything:
+   * pass only our own markup, or data that is HTML by design (JavaScript and jQuery, see the event `title`).
+   * @hidden
+   */
+  public _rawHtml(html: string): string {
     return html;
   }
 

@@ -10,6 +10,11 @@ Each product adheres to [Semantic Versioning](https://semver.org/).
 
 ## Mobiscroll UI
 
+### [6.3.1] - 2026-12-11
+
+Safer rendering of event data, fixes for recurrence and step settings that froze the page, faster rendering of long events, and TypeScript typings, Timeline `renderCell`, and Angular `[formField]` and `defaultSelectedDate` fixes.
+[Full release notes](https://mobiscroll.com/releases#v6.3.1).
+
 ### [6.3.0] - 2026-12-01
 
 Swipe navigation for Agenda, Scheduler and Timeline, calendar view sidebars and hidden days, popup scroll fade, and AnalogJS, Scheduler and Timeline navigation, and Angular popup fixes.
