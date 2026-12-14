@@ -7,6 +7,12 @@ export interface INotificationOptions<T> {
    */
   animation?: 'pop' | 'slide-down' | 'slide-up' | boolean;
   /**
+   * Specifies the DOM element in which the notification is rendered and positioned.
+   * Can be a selector string or a DOM element.
+   * @defaultValue 'body'
+   */
+  context?: string | HTMLElement;
+  /**
    * Specifies a custom CSS class for the component.
    * @defaultValue undefined
    */
@@ -38,8 +44,6 @@ export interface INotificationOptions<T> {
 
   /** @hidden */
   callback?: (result: T) => void;
-  /** @hidden */
-  context?: string;
 
   /**
    * @event

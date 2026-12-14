@@ -20,7 +20,7 @@ import {
   SimpleChanges,
   ViewContainerRef,
 } from '@angular/core';
-import { NgControl } from '@angular/forms';
+import { NG_VALUE_ACCESSOR, NgControl } from '@angular/forms';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { IModule } from '../core/base';
 import { MbscOptions } from '../core/commons';
@@ -168,6 +168,16 @@ export class Base<PropsType extends MbscOptions, StateType>
     }
     if (_ctrl) {
       _ctrl.valueAccessor = this as any;
+      /* @mbsc-ivy-start */
+      // Signal Forms [formField] picks the accessor from the element's NG_VALUE_ACCESSOR list, not from valueAccessor
+      // (e.g. on ion-input), so replace the list. Looked up only here: an element without a form builds no accessor.
+      // Flags as a number, 2 (Self) | 8 (Optional): Angular 13 has no options object, Angular 22 has no InjectFlags.
+      // Angular 9-11 ignore the flags and would return a parent's list: the legacy build (Angular 9-13) leaves this out.
+      const accessors = (_injector as any).get(NG_VALUE_ACCESSOR, null, 10);
+      if (accessors) {
+        accessors.splice(0, accessors.length, this);
+      }
+      /* @mbsc-ivy-end */
     }
     this._ctor();
   }
@@ -281,7 +291,11 @@ export class Base<PropsType extends MbscOptions, StateType>
     }
   }
 
-  protected _safeHtml(html: string): SafeHtml {
+  /**
+   * Wraps an HTML string for `[innerHTML]`. It does not sanitize anything: it bypasses Angular's sanitizer,
+   * which would strip the `style` attributes and the SVG of our own markup. Pass only our own markup.
+   */
+  protected _rawHtml(html: string): SafeHtml {
     return this._sanitizer.bypassSecurityTrustHtml(html);
   }
 

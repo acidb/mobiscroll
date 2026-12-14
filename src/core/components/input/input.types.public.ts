@@ -1,5 +1,13 @@
 import { IBaseProps } from '../../base';
 
+/**
+ * @nativeNote
+ * The Input is a native `<input>`. Read its `value` property. Listen to its `input` event for every keystroke, or to `change` for when the
+ * user finishes editing.
+ * To set the value from code, set `value` on the [instance](../core-concepts/instance#the-getinst-method), not on the input: otherwise the
+ * floating label isn't updated.
+ * Setting it doesn't trigger `input` or `change`. See [Value binding](#value-binding).
+ */
 export interface MbscInputOptions extends IBaseProps {
   /**
    * Specifies the disabled state of the input.
@@ -166,6 +174,12 @@ export interface MbscInputOptions extends IBaseProps {
   // #endregion Hidden options
 }
 
+/**
+ * @nativeNote
+ * The Dropdown is a native `<select>`. Read its `value` property and listen to its `change` event.
+ * Setting `value` on the select or on the [instance](../core-concepts/instance#the-getinst-method) both update the component. Neither
+ * triggers `change`. See [Value binding](#value-binding).
+ */
 export interface MbscDropdownOptions extends MbscInputOptions {
   /** @hidden */
   placeholder?: string;
@@ -173,6 +187,14 @@ export interface MbscDropdownOptions extends MbscInputOptions {
   passwordToggle?: boolean;
 }
 
+/**
+ * @nativeNote
+ * The Textarea is a native `<textarea>`. Read its `value` property. Listen to its `input` event for every keystroke, or to `change` for
+ * when the user finishes editing.
+ * To set the value from code, set `value` on the [instance](../core-concepts/instance#the-getinst-method), not on the textarea: otherwise
+ * the textarea doesn't resize and the floating label isn't updated.
+ * Setting it doesn't trigger `input` or `change`. See [Value binding](#value-binding).
+ */
 export interface MbscTextareaOptions extends MbscInputOptions {
   /**
    * Maximum number of rows to display before the textarea becomes scrollable.

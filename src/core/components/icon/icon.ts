@@ -34,6 +34,6 @@ export class IconBase extends BaseComponent<MbscIconOptions, any> {
           ? ' ' + s.name
           : ' mbsc-font-icon mbsc-icon-' + s.name
         : '');
-    this._svg = s.svg ? this._safeHtml(s.svg) : UNDEFINED;
+    this._svg = s.svg ? this._rawHtml(s.svg) : UNDEFINED;
   }
 }

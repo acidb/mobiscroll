@@ -1,5 +1,12 @@
 import { IBaseProps } from '../../base';
 
+/**
+ * @nativeNote
+ * The Checkbox is a native `<input type="checkbox">`. Read its `checked` property and listen to its `change` event.
+ * To check or uncheck it from code, set `checked` on the [instance](../core-concepts/instance#the-getinst-method), not on the input: the
+ * component doesn't show a change made on the input.
+ * Setting it doesn't trigger `change`. See [Value binding](#value-binding).
+ */
 export interface MbscCheckboxOptions extends IBaseProps {
   /**
    * Specifies the checked state of the checkbox.

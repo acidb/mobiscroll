@@ -13,6 +13,8 @@ const removeEmptyDirectories = require("remove-empty-directories");
 const rollup = require("rollup");
 const postcss = require("rollup-plugin-postcss");
 const bundleScss = require("./lib/rollup-plugin-bundle-scss").bundleScss;
+const scssFiles = require("./lib/rollup-plugin-bundle-scss").scssFiles;
+const sbom = require("./lib/sbom");
 const util = require("./util");
 
 const getFiles = util.getFiles;
@@ -101,19 +103,20 @@ getFiles(tempDir).forEach((filePath) => {
   }
 });
 
+// The alias is resolved in the copied sources already. Drop it from the tsconfig too, otherwise
+// tsc writes it back into the import types of the inferred .d.ts types (TS2307 in the packages).
+const tsconfigPath = tempDir + "/" + fw + "/tsconfig.json";
+const tsconfig = fse.readJsonSync(tsconfigPath);
+delete tsconfig.compilerOptions.baseUrl;
+delete tsconfig.compilerOptions.paths;
+fse.writeJsonSync(tsconfigPath, tsconfig);
+
 console.info("Copy ready. Time: " + (new Date() - taskTime) + "ms");
 taskTime = new Date();
 console.info("------------------------------");
 
 console.info("Compile typescript...");
-execSync(
-  path.normalize("node_modules/.bin/tsc") +
-    " -p " +
-    tempDir +
-    "/" +
-    fw +
-    "/tsconfig.json"
-);
+execSync(path.normalize("node_modules/.bin/tsc") + " -p " + tsconfigPath);
 console.info("Compile ready. Time: " + (new Date() - taskTime) + "ms");
 taskTime = new Date();
 console.info("------------------------------");
@@ -138,6 +141,7 @@ rollup
         preventAssignment: true,
         "/** @class */": "/*#__PURE__*/",
       }),
+      sbom.sbomFiles,
     ],
   })
   .then((bundle) => {
@@ -238,7 +242,7 @@ rollup
     console.info("Copy .d.ts files...");
     fse.writeFileSync(
       "packages/" + outPath + "/dist/esm5/mobiscroll." + fw + ".min.d.ts",
-      "export * from '../src/" + fw + "/bundle.d.ts';",
+      "export * from '../src/" + fw + "/bundle';",
       "utf8"
     );
     fse.copyFileSync(
@@ -252,10 +256,24 @@ rollup
     });
   })
   .then(() => {
+    // Remove the scss imports: TS 6 checks side-effect imports (TS2882)
+    getFiles("packages/" + outPath + "/dist/src").forEach((file) => {
+      if (/\.d\.ts$/.test(file)) {
+        fse.writeFileSync(
+          file,
+          fse
+            .readFileSync(file, "utf8")
+            .replace(/^import '[^']+\.scss';\r?\n/gm, "")
+        );
+      }
+    });
     console.info(
       "Copy .d.ts files ready. Time: " + (new Date() - taskTime) + "ms"
     );
     removeEmptyDirectories("packages/" + outPath + "/dist/src");
+    console.info("------------------------------");
+    console.info("Write SBOM...");
+    sbom.writeSbom(tempDir, "packages/" + outPath, scssFiles);
     console.info("------------------------------");
     console.info(
       "Great success! Total time: " + (new Date() - startTime) + "ms"

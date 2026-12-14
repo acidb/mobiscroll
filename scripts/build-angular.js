@@ -13,6 +13,8 @@ const rollup = require("rollup");
 const postcss = require("rollup-plugin-postcss");
 
 const bundleScss = require("./lib/rollup-plugin-bundle-scss").bundleScss;
+const scssFiles = require("./lib/rollup-plugin-bundle-scss").scssFiles;
+const sbom = require("./lib/sbom");
 const util = require("./util");
 
 const getFiles = util.getFiles;
@@ -118,6 +120,7 @@ rollup
         preventAssignment: true,
         "/** @class */": "/*#__PURE__*/",
       }),
+      sbom.sbomFiles,
       terser({
         mangle: false,
         compress: false,
@@ -204,6 +207,10 @@ rollup
     );
   })
   .then(() => fse.copy(outDir + "/dist", pkgDir + "/dist"))
+  .then(() => {
+    console.info("Write SBOM...");
+    sbom.writeSbom(outDir + "/bundle", pkgDir, scssFiles);
+  })
   .then(() => {
     console.info("Done.");
   })

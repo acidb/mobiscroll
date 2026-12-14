@@ -1,5 +1,12 @@
 import { IBaseProps } from '../../base';
 
+/**
+ * @nativeNote
+ * Each Radio is a native `<input type="radio">`, and radios with the same `name` form a group.
+ * Read the `checked` property of the inputs and listen to their `change` event, which fires on the radio that gets checked.
+ * To check one from code, set `checked` on its [instance](../core-concepts/instance#the-getinst-method), not on the input. Setting it
+ * doesn't trigger `change`. See [Value binding](#value-binding).
+ */
 export interface MbscRadioOptions extends IBaseProps {
   /**
    * Specifies the checked state of the radio button.
