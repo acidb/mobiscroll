@@ -18,7 +18,6 @@ var tslib_1 = require('tslib');
 var fs_extra_1 = tslib_1.__importDefault(require('fs-extra'));
 var os_1 = tslib_1.__importDefault(require('os'));
 var path_1 = tslib_1.__importDefault(require('path'));
-var globs_1 = tslib_1.__importDefault(require('globs'));
 var IMPORT_PATTERN = /@import\s+['"](.+)['"];/g;
 var COMMENT_PATTERN = /\/\/.*$/gm;
 var MULTILINE_COMMENT_PATTERN = /\/\*[\s\S]*?\*\//g;
@@ -352,15 +351,12 @@ var Bundler = /** @class */ (function () {
               resolve([]);
               return;
             }
-            globs_1.default(globsList, function (error, files) {
-              if (error != null) {
-                reject(error);
-              }
+            Array.fromAsync(require('fs').promises.glob(globsList)).then(function (files) {
               var fullPaths = files.map(function (file) {
                 return path_1.default.resolve(file);
               });
               resolve(fullPaths);
-            });
+            }, reject);
           }),
         ];
       });
