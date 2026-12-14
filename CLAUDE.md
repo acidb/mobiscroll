@@ -22,8 +22,7 @@ npm run build-javascript   # build packages/javascript
 npm run build-jquery       # build packages/jquery
 npm run build-angular      # build packages/angular (uses ngc, not tsc)
 npm run build-npm          # build all five packages
-npm run tsc                # type-check per root tsconfig.json (src/angular + src/core)
-npm run eslint             # lint src/**
+npm run typecheck          # type-check src/ with each framework's own tsconfig (scripts/typecheck.js)
 ```
 
 There is no test suite in this repo. There is no per-framework/per-component build — each `build-*` script always rebuilds the whole package from `src/`.
@@ -37,12 +36,14 @@ To verify a change compiles across all targets, run `npm run build-npm` (slow: i
 All component logic lives once in `src/core/components/<name>/`, framework rendering lives in `src/<framework>/`, and the build step glues them together per target. There is no shared build artifact checked into git — `dist/` and `packages/*/dist` (and `packages/*/src`, `packages/*/bundle`) are gitignored.
 
 For each component, `src/core/components/<name>/` typically has:
+
 - `<name>.ts` — the framework-agnostic `*Base` class (extends `BaseComponent`), holding state, defaults (`MbscXxxOptions`), and lifecycle hooks (`_mounted`, `_render`, `_destroy`). Angular decorators (`@Directive`) are stripped out at build time for non-Angular targets.
 - `<name>.common.tsx` — the shared render template (JSX via a custom `createElement`/`Fragment`, imported from `@framework/renderer`) used by React, Vue, JavaScript, and jQuery builds. Angular does not use this file — it has its own template in `src/angular/components/<name>.ts`.
 - `<name>.types.public.ts` — the public `MbscXxxOptions` TypeScript interface (this is what ships as `.d.ts`).
 - `<name>.scss` plus per-theme SCSS (`.ios.scss`, `.material.scss`, `.windows.scss`, and their `-legacy` and `.colors` variants).
 
 `src/<framework>/components/<name>.*` is a thin per-framework wrapper:
+
 - React/Vue/JS/jQuery: a small file re-exporting the common component, e.g. `src/react/components/button.tsx` just does `export { Button } from '../../core/components/button/button.common'`.
 - Angular: a full `@Component` with its own template/host bindings in `src/angular/components/<name>.ts`, extending the same core `*Base` class (e.g. `MbscButton extends ButtonBase`).
 - `src/preact/` holds a Preact-based renderer that the `javascript` and `jquery` targets build on top of (Preact is used internally, never exposed in the public API).
@@ -54,6 +55,7 @@ Core files import framework-specific pieces (e.g. `Icon`, `createElement`) throu
 ### Build pipeline (`scripts/build.js`, `scripts/build-angular.js`)
 
 For react/vue/javascript/jquery (`scripts/build.js`):
+
 1. Copy `src/core`, `src/i18n`, `src/icons`, `src/<framework>` (and `src/preact` for javascript/jquery) into `dist/<framework>/src`.
 2. Convert `@use` SCSS imports to legacy `@import` syntax (the bundling plugin doesn't support `@use`).
 3. Strip Angular `@Directive` decorators/imports and resolve `@framework` aliases to the real target framework (or `preact` for javascript/jquery).

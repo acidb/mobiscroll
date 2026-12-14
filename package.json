@@ -21,8 +21,7 @@
     "build-npm": "npm run build-react && npm run build-vue && npm run build-javascript && npm run build-jquery && npm run build-angular",
     "bump-version": "node ./scripts/bump-version.js",
     "publish": "cd ./packages/react && npm publish && cd ../vue && npm publish && cd ../javascript && npm publish && cd ../jquery && npm publish && cd ../angular && npm publish",
-    "eslint": "eslint src/**",
-    "tsc": "tsc"
+    "typecheck": "node ./scripts/typecheck.js"
   },
   "devDependencies": {
     "@babel/core": "^7.23.0",
