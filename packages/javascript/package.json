@@ -63,6 +63,8 @@
     "dist/esm5/*",
     "dist/css/*",
     "dist/src/**",
+    "dist/sbom.cdx.json",
+    "NOTICE",
     "AGENTS.md",
     "CLAUDE.md"
   ]

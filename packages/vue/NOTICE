@@ -16,3 +16,19 @@ It does not cover:
   a separate commercial product distributed under its own terms.
 
 Mobiscroll and the Mobiscroll logo are trademarks of Mobiscroll.
+
+Third party open source software included in the package
+
+- tslib (https://www.npmjs.com/package/tslib) - Licensed under BSD Zero Clause License (https://github.com/microsoft/tslib/blob/main/LICENSE.txt)
+
+Icons
+
+The SVG icons and the "Mobiscroll" icon font in the CSS include icons from these sets. The font glyphs were converted to a font with IcoMoon.
+
+- Ionicons (https://ionic.io/ionicons) by Ionic - Licensed under MIT License (https://github.com/ionic-team/ionicons/blob/main/LICENSE)
+- Material Icons (https://fonts.google.com/icons) by Google - Licensed under Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+- Fluent UI System Icons (https://github.com/microsoft/fluentui-system-icons) by Microsoft - Licensed under MIT License (https://github.com/microsoft/fluentui-system-icons/blob/main/LICENSE)
+- IcoMoon Free (https://icomoon.io/#icons-icomoon) by Keyamoon - Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+- Linecons Free (https://designmodo.com/linecons-free/) by Designmodo - Licensed under CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)
+- Font Awesome Free (https://fontawesome.com/) by Fonticons, Inc. - Icons licensed under CC BY 4.0 (https://fontawesome.com/license/free)
+- Meteocons (https://demo.alessioatzeni.com/meteocons/) by Alessio Atzeni - Free, no license specified

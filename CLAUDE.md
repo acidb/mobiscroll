@@ -57,8 +57,9 @@ For react/vue/javascript/jquery (`scripts/build.js`):
 1. Copy `src/core`, `src/i18n`, `src/icons`, `src/<framework>` (and `src/preact` for javascript/jquery) into `dist/<framework>/src`.
 2. Convert `@use` SCSS imports to legacy `@import` syntax (the bundling plugin doesn't support `@use`).
 3. Strip Angular `@Directive` decorators/imports and resolve `@framework` aliases to the real target framework (or `preact` for javascript/jquery).
-4. `tsc` compile.
-5. Rollup: bundle JS, bundle SCSS into one file, produce unminified ESM, minified ESM (`esm5/*.min.mjs`), and minified UMD (`js/*.min.cjs`), plus copy `.d.ts` files into `packages/<framework>/dist`.
+4. `tsc` compile, with `baseUrl` and `paths` dropped from the copied tsconfig: with them, tsc writes `@framework/...` back into the inferred `.d.ts` types. TypeScript is pinned to 4.9.5, the version the commercial repo builds the packages with: 4.6 typed the Vue `createComponent` with a constraint error (TS2344).
+5. Rollup: bundle JS, bundle SCSS into one file, produce unminified ESM, minified ESM (`esm5/*.min.mjs`), and minified UMD (`js/*.min.cjs`), plus copy `.d.ts` files into `packages/<framework>/dist` (without the scss imports, which TypeScript 6 rejects).
+6. Write `packages/<framework>/dist/sbom.cdx.json` (CycloneDX) from the bundled modules and SCSS files (`scripts/lib/sbom.js`, Angular too). It fails on bundled third-party code it can't name: add copied code to the list in that file, and keep the third-party part of each package `NOTICE` in step with it.
 
 Angular (`scripts/build-angular.js`) is separate because it needs `ngc` (Angular's AOT compiler) instead of plain `tsc`, and needs extra handling: injecting shared style imports into `angular/bundle.ts` (other targets get these via `core/bundle.ts`), stripping `styleUrls` before ngc's flat-module bundling (which can't follow them, so they're stashed as commented `style-import` markers and restored post-compile), and an extra rollup pass over the ngc output.
 
