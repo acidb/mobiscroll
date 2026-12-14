@@ -3,8 +3,13 @@ const path = require('path');
 const fs = require('fs-extra');
 const scss = require('sass');
 const Bundler = require('./scss-bundle').Bundler;
+const fileURLToPath = require('url').fileURLToPath;
+
+/** Every SCSS file loaded by any instance, for the SBOM */
+const scssFiles = new Set();
 
 module.exports = {
+  scssFiles: scssFiles,
   bundleScss: function ({ output } = {}) {
     const files = [];
     return {
@@ -35,6 +40,8 @@ module.exports = {
           style: 'compressed',
           silenceDeprecations: ['import'],
         });
+        // The imported files, without the entry
+        scssOutput.loadedUrls.map((url) => fileURLToPath(url)).filter((file) => file !== outputPath).forEach((file) => scssFiles.add(file));
         // -const scssOutput = scss.renderSync({
         //   file: outputPath,
         //   outputStyle: 'compressed',

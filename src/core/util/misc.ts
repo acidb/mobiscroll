@@ -21,6 +21,20 @@ export function extend<T1 = object, T2 = object>(obj1: T1, obj2: T2) {
   return { ...obj1, ...obj2 };
 }
 
+/**
+ * Creates an object without a prototype, optionally with a first entry, for a map keyed by values from the data
+ * (event, resource and slot ids). In a plain object the key `'__proto__'` reads `Object.prototype`, and a write through it
+ * changes every object of the page (A6 in the threat model). Returns `any`: the maps have different value types.
+ * @hidden
+ */
+export function createMap(key?: string | number, value?: any): any {
+  const obj = Object.create(null);
+  if (key !== UNDEFINED) {
+    obj[key] = value;
+  }
+  return obj;
+}
+
 /** @hidden */
 export function isArray<T = any>(obj: any): obj is T[] {
   return Array.isArray(obj);
@@ -243,7 +257,7 @@ export function map<T, U>(v: T | T[], fn: (data: T, index: number, array: T[]) =
 /**
  * Converts map to array.
  */
-export function toArray(m: { [key: string]: any }) {
+export function toArray<T>(m: { [key: string]: T }): Array<T> {
   const arr = [];
   if (m) {
     for (const key of Object.keys(m)) {

@@ -13,6 +13,8 @@ const rollup = require("rollup");
 const postcss = require("rollup-plugin-postcss");
 
 const bundleScss = require("./lib/rollup-plugin-bundle-scss").bundleScss;
+const scssFiles = require("./lib/rollup-plugin-bundle-scss").scssFiles;
+const sbom = require("./lib/sbom");
 const util = require("./util");
 
 const getFiles = util.getFiles;
@@ -33,6 +35,11 @@ const angularGlobals = {
   "@angular/common": "angularCommon",
   "@angular/platform-browser": "angularPlatformBrowser",
 };
+
+if (!fs.existsSync("vendor/node_modules")) {
+  console.info("Installing vendor Angular 13 toolchain...");
+  execSync("npm install", { cwd: path.resolve("vendor"), stdio: "inherit" });
+}
 
 fse.emptyDirSync(outDir + "/dist");
 fse.emptyDirSync(outDir + "/src");
@@ -85,7 +92,7 @@ fs.writeFileSync(outDir + "/src/angular/bundle.ts", content, "utf8");
 console.info("Run ngc build...");
 execSync(
   '"' +
-    path.normalize("node_modules/.bin/ngc") +
+    path.normalize("vendor/node_modules/.bin/ngc") +
     '" -p ' +
     outDir +
     "/tsconfig.json"
@@ -113,6 +120,7 @@ rollup
         preventAssignment: true,
         "/** @class */": "/*#__PURE__*/",
       }),
+      sbom.sbomFiles,
       terser({
         mangle: false,
         compress: false,
@@ -199,6 +207,10 @@ rollup
     );
   })
   .then(() => fse.copy(outDir + "/dist", pkgDir + "/dist"))
+  .then(() => {
+    console.info("Write SBOM...");
+    sbom.writeSbom(outDir + "/bundle", pkgDir, scssFiles);
+  })
   .then(() => {
     console.info("Done.");
   })

@@ -13,6 +13,8 @@ const canvas = doc && doc.createElement('canvas');
 const ctx: any = canvas && canvas.getContext && canvas.getContext('2d', { willReadFrequently: true });
 const textColors: any = {};
 
+let inertDoc: Document | undefined;
+
 export const raf: any = (win && win.requestAnimationFrame) || ((func: any) => setTimeout(func, 20));
 
 export const rafc: any =
@@ -236,13 +238,15 @@ export function smoothScroll(
 }
 
 /**
- * Convert html text to plain text
+ * Convert html text to plain text.
+ * Parses in an inert document: an element of the page's `document` would load `<img>` and run its `onerror`, even detached.
  * @hidden
  * @param htmlString
  */
 export function htmlToText(htmlString?: string): string {
   if (doc && htmlString) {
-    const tempElm = doc.createElement('div');
+    inertDoc = inertDoc || doc.implementation.createHTMLDocument('');
+    const tempElm = inertDoc.createElement('div');
     tempElm.innerHTML = htmlString;
     return tempElm.textContent!.trim();
   }

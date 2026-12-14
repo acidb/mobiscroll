@@ -40,10 +40,21 @@ interface INotification {
   props: MbscPopupOptions;
 }
 
+/** Adds a child with text, not HTML, like the core view (getAlertContent). */
+function addText(parent: HTMLElement, tag: string, className: string, text?: string) {
+  const elm = doc!.createElement(tag);
+  elm.className = className;
+  elm.textContent = text || '';
+  parent.appendChild(elm);
+}
+
 function getAlertElm(options: MbscAlertOptions | MbscConfirmOptions): HTMLDivElement {
   const elm = doc!.createElement('div');
   elm.className = 'mbsc-alert-content';
-  elm.innerHTML = '<h2 class="mbsc-alert-title">' + options.title + '</h2><p class="mbsc-alert-message">' + options.message + '</p>';
+  if (options.title) {
+    addText(elm, 'h2', 'mbsc-alert-title', options.title);
+  }
+  addText(elm, 'p', 'mbsc-alert-message', options.message);
   return elm;
 }
 
@@ -88,7 +99,7 @@ export class Notifications {
     const vcr = this._app.components[0].injector.get<ViewContainerRef>(ViewContainerRef);
     const ref = vcr.createComponent(Comp as any, {
       injector: this._injector,
-      projectableNodes: body ? [[body]] : undefined,
+      projectableNodes: body ? [[body]] : UNDEFINED,
     }) as ComponentRef<T>;
     /* @mbsc-ivy-end */
     /* @mbsc-legacy-start

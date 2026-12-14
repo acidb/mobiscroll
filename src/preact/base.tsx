@@ -1,10 +1,6 @@
 import { PureComponent } from './pure';
 import { enhance } from './renderer';
 
-export interface IDirectiveType {
-  standalone?: boolean;
-}
-
 export function Directive(args: any) {
   return (ctor: any) => ctor;
 }
@@ -96,8 +92,12 @@ export class Base<PropsType, StateType> extends PureComponent<PropsType, StateTy
     this._el = el ? el._el || el : null;
   };
 
-  /** @hidden */
-  public _safeHtml(html: string): any {
+  /**
+   * Wraps an HTML string for the framework's raw HTML binding. It does not sanitize anything:
+   * pass only our own markup, or data that is HTML by design (JavaScript and jQuery, see the event `title`).
+   * @hidden
+   */
+  public _rawHtml(html: string): any {
     return { __html: html };
   }
 

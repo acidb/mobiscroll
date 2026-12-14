@@ -20,15 +20,20 @@ import {
   SimpleChanges,
   ViewContainerRef,
 } from '@angular/core';
-import { NgControl } from '@angular/forms';
+import { NG_VALUE_ACCESSOR, NgControl } from '@angular/forms';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { IModule } from '../core/base';
 import { MbscOptions } from '../core/commons';
 import { noop } from '../core/util/misc';
 import { MBSC_OPTIONS, MbscOptionsService } from './options.service';
 
-export interface IDirectiveType extends Directive {
-  standalone?: boolean;
+// Angular < 14 has no `standalone` option, Angular 19+ defaults it to true. Every directive and component
+// sets it to false explicitly, because they are declared in NgModules.
+declare module '@angular/core' {
+  // eslint-disable-next-line @typescript-eslint/naming-convention
+  interface Directive {
+    standalone?: boolean;
+  }
 }
 
 export interface INgModuleType extends NgModule {
@@ -49,7 +54,7 @@ export function updateValue(inst: any, val: any) {
 // With Angular Ivy even @Injectable does not solve this, so we need to use @Directive here
 // See https://github.com/angular/angular/issues/30080
 // This has the side effect that all inherited classes needs to be added to modules as well
-@Directive({ selector: '[mbsc-b]' })
+@Directive({ selector: '[mbsc-b]', standalone: false })
 export class Base<PropsType extends MbscOptions, StateType>
   implements AfterViewChecked, AfterViewInit, DoCheck, OnChanges, OnDestroy, OnInit
 {
@@ -163,6 +168,16 @@ export class Base<PropsType extends MbscOptions, StateType>
     }
     if (_ctrl) {
       _ctrl.valueAccessor = this as any;
+      /* @mbsc-ivy-start */
+      // Signal Forms [formField] picks the accessor from the element's NG_VALUE_ACCESSOR list, not from valueAccessor
+      // (e.g. on ion-input), so replace the list. Looked up only here: an element without a form builds no accessor.
+      // Flags as a number, 2 (Self) | 8 (Optional): Angular 13 has no options object, Angular 22 has no InjectFlags.
+      // Angular 9-11 ignore the flags and would return a parent's list: the legacy build (Angular 9-13) leaves this out.
+      const accessors = (_injector as any).get(NG_VALUE_ACCESSOR, null, 10);
+      if (accessors) {
+        accessors.splice(0, accessors.length, this);
+      }
+      /* @mbsc-ivy-end */
     }
     this._ctor();
   }
@@ -276,7 +291,11 @@ export class Base<PropsType extends MbscOptions, StateType>
     }
   }
 
-  protected _safeHtml(html: string): SafeHtml {
+  /**
+   * Wraps an HTML string for `[innerHTML]`. It does not sanitize anything: it bypasses Angular's sanitizer,
+   * which would strip the `style` attributes and the SVG of our own markup. Pass only our own markup.
+   */
+  protected _rawHtml(html: string): SafeHtml {
     return this._sanitizer.bypassSecurityTrustHtml(html);
   }
 

@@ -1,11 +1,13 @@
 {
   "name": "@mobiscroll/vue-lite",
-  "version": "6.1.4",
+  "version": "6.3.1",
   "description": "Open-source Vue form, notification and popup components from Mobiscroll — the scheduling, event calendar and resource management UI library. Apache-2.0. Scheduler, timeline, agenda and date pickers are commercial.",
   "homepage": "https://mobiscroll.com/docs/vue",
   "license": "Apache-2.0",
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "registry": "https://registry.npmjs.org/",
+    "@mobiscroll:registry": "https://registry.npmjs.org/"
   },
   "keywords": [
     "mobiscroll",
@@ -52,13 +54,17 @@
   "main": "dist/js/mobiscroll.vue.min.cjs",
   "module": "dist/esm5/mobiscroll.vue.min.mjs",
   "types": "dist/src/vue/bundle.d.ts",
-  "sideEffects": false,
+  "sideEffects": [
+    "**/*.css"
+  ],
   "style": "dist/css/mobiscroll.min.css",
   "files": [
     "dist/js/*",
     "dist/esm5/*",
     "dist/css/*",
     "dist/src/**",
+    "dist/sbom.cdx.json",
+    "NOTICE",
     "AGENTS.md",
     "CLAUDE.md"
   ],

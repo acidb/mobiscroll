@@ -1,4 +1,5 @@
 import { Directive, DoCheck, Input, TemplateRef, ViewContainerRef } from '@angular/core';
+import { UNDEFINED } from '../../core/util/misc';
 
 interface MbscForContext<T> {
   $implicit: T;
@@ -13,6 +14,7 @@ interface MbscForContext<T> {
 
 @Directive({
   selector: '[mbscFor][mbscForOf]',
+  standalone: false,
 })
 export class MbscForDirective<T = any> implements DoCheck {
   private _mbscForOf: T[] = [];
@@ -34,7 +36,7 @@ export class MbscForDirective<T = any> implements DoCheck {
   @Input()
   public set mbscForTrackBy(fn: ((index: number, item: T) => any) | null | undefined) {
     // Avoid `??` for older TypeScript versions used by angular-legacy builds.
-    this._trackByFn = fn !== null && fn !== undefined ? fn : null;
+    this._trackByFn = fn !== null && fn !== UNDEFINED ? fn : null;
     this._dirty = true;
   }
 
@@ -59,12 +61,28 @@ export class MbscForDirective<T = any> implements DoCheck {
 
   private _render() {
     const count = this._mbscForOf.length;
+    const keys = this._mbscForOf.map((item, index) => this._getKey(index, item));
 
     const nextViewsByKey = new Map<any, any>();
 
+    keys.forEach((key) => nextViewsByKey.set(key, this._viewsByKey.get(key)));
+
+    // Remove views whose keys are no longer present, before the reorder below. Otherwise removing
+    // from the start moves every kept view, and a moved DOM node loses its hover without a mouseleave.
+    // Uses _viewsByKey directly to avoid ViewEngine reference-equality issues
+    // with ViewContainerRef.get(i) returning a different wrapper than createEmbeddedView.
+    this._viewsByKey.forEach((view, key) => {
+      if (!nextViewsByKey.has(key)) {
+        const idx = this._viewContainerRef.indexOf(view);
+        if (idx !== -1) {
+          this._viewContainerRef.remove(idx);
+        }
+      }
+    });
+
     // Create/update/reorder views in the new array order.
     this._mbscForOf.forEach((item, index) => {
-      const key = this._getKey(index, item);
+      const key = keys[index];
       const existingView = this._viewsByKey.get(key);
 
       const context: MbscForContext<T> = {
@@ -90,18 +108,6 @@ export class MbscForDirective<T = any> implements DoCheck {
       } else {
         const view = this._viewContainerRef.createEmbeddedView(this._templateRef, context, index);
         nextViewsByKey.set(key, view);
-      }
-    });
-
-    // Remove views whose keys are no longer present.
-    // Uses _viewsByKey directly to avoid ViewEngine reference-equality issues
-    // with ViewContainerRef.get(i) returning a different wrapper than createEmbeddedView.
-    this._viewsByKey.forEach((view, key) => {
-      if (!nextViewsByKey.has(key)) {
-        const idx = this._viewContainerRef.indexOf(view);
-        if (idx !== -1) {
-          this._viewContainerRef.remove(idx);
-        }
       }
     });
 

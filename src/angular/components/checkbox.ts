@@ -8,6 +8,7 @@ import { CheckboxBase } from '../../core/components/checkbox/checkbox';
     '[class]': '_cssClass',
   },
   selector: 'mbsc-checkbox',
+  standalone: false,
   styleUrls: ['../../core/base.scss', '../../core/shared/form-controls/form-controls.scss', '../../core/components/checkbox/checkbox.scss'],
   template: `
     <input
@@ -35,6 +36,7 @@ export class MbscCheckbox extends CheckboxBase {
   @Input()
   public color?: 'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'dark' | 'light';
 
+  // TODO: not documented for Angular (Switch and Radio don't have it), remove in v7 if not used
   @Input()
   public defaultChecked?: boolean;
 

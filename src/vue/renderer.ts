@@ -3,6 +3,8 @@ import { UNDEFINED } from '../core/util/misc';
 export { Fragment, h as createElement, render } from 'vue';
 
 export const enhance: any = UNDEFINED;
+/** The value of the inert attribute (differs in React). */
+export const INERT = true;
 export const isPreact = false;
 export const isVue = true;
 export const ON_ANIMATION_END = 'onAnimationend';

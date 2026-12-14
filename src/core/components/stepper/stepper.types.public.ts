@@ -1,11 +1,27 @@
 import { IBaseProps } from '../../base';
 
+/**
+ * @nativeNote
+ * The Stepper is a native `<input>`. Read its `value` property (a string) and listen to its `change` event.
+ * `change` fires when the user clicks + or −, and when the component corrects a value that's outside `min`, `max` or `step`.
+ * To set the value from code, set `value` on the [instance](../core-concepts/instance#the-getinst-method), not on the input: the component
+ * doesn't show a change made on the input.
+ * Setting it doesn't trigger `change`. See [Value binding](#value-binding).
+ */
 export interface MbscStepperOptions extends IBaseProps {
   /**
    * Specifies the predefined color of the stepper.
    * @defaultValue undefined
    */
   color?: 'primary' | 'secondary' | 'success' | 'danger' | 'warning' | 'info' | 'dark' | 'light';
+  /**
+   * Specifies the initial value of an uncontrolled stepper.
+   * Use the [value](#opt-value) option to control the value.
+   * @defaultValue undefined
+   * @option react
+   * @option vue
+   */
+  defaultValue?: number;
   /**
    * Specifies the description text of the stepper.
    * @defaultValue undefined
@@ -27,13 +43,13 @@ export interface MbscStepperOptions extends IBaseProps {
    */
   label?: string;
   /**
-   * Specifies the maximum value that can be selected.
-   * @defaultValue 100
+   * Specifies the minimum value that can be selected.
+   * @defaultValue 0
    */
   min?: number;
   /**
-   * Specifies the minimum value that can be selected.
-   * @defaultValue 0
+   * Specifies the maximum value that can be selected.
+   * @defaultValue 100
    */
   max?: number;
   /**
@@ -41,17 +57,22 @@ export interface MbscStepperOptions extends IBaseProps {
    * @defaultValue 1
    */
   step?: number;
+  /**
+   * Specifies the value of the stepper.
+   * When set, the stepper is controlled: its value changes only when this option is updated,
+   * e.g. from a change event handler.
+   * Use the [defaultValue](#opt-defaultValue) option to specify the initial value of an uncontrolled stepper.
+   * @defaultValue undefined
+   * @option react
+   */
+  value?: number;
 
-  /** @hidden */
-  defaultValue?: number;
   /** @hidden */
   inputClass?: string;
   /** @hidden */
   modelValue?: number;
   /** @hidden */
   responsive?: any;
-  /** @hidden */
-  value?: number;
 
   /** @hidden */
   onChange?: any;

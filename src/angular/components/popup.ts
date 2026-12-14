@@ -23,6 +23,7 @@ import { getDocument } from '../../core/util/dom';
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   selector: 'mbsc-popup',
+  standalone: false,
   styleUrls: ['../../core/base.scss', '../../core/components/popup/popup.scss', '../../core/components/notifications/notifications.scss'],
   template: `
     <ng-template #ngcontent>
@@ -107,9 +108,9 @@ import { getDocument } from '../../core/util/dom';
               "
             >
               <ng-template *mbscIf="headerTemplate" [ngTemplateOutlet]="headerTemplate"></ng-template>
-              <ng-template *mbscIf="!headerTemplate">
+              <ng-container *mbscIf="!headerTemplate">
                 {{ s.headerText }}
-              </ng-template>
+              </ng-container>
             </div>
 
             <div #content [class]="'mbsc-flex-1-1 mbsc-popup-content' + (s.contentPadding ? ' mbsc-popup-padding' : '') + _theme">
@@ -308,6 +309,10 @@ export class MbscPopup extends PopupBase {
   @Output()
   public onOpen: EventEmitter<MbscPopupOpenEvent> = new EventEmitter();
 
+  /**
+   * Returning `false` from the `(onPosition)` event binding has no effect.
+   * To prevent the built-in positioning, pass the handler through the `[options]` object instead.
+   */
   @Output()
   public onPosition: EventEmitter<MbscPopupPositionEvent> = new EventEmitter();
 
@@ -338,7 +343,9 @@ export class MbscPopup extends PopupBase {
   }
 
   protected _onClosed() {
-    // Put the markup back to it's original place
+    // Put the markup back to it's original place.
+    // Hide it first: the move restarts the close animation, and the wrapper is only removed at the next change detection.
+    this._wrapper.classList.add('mbsc-popup-hidden');
     this._ph.parentNode.replaceChild(this._wrapper, this._ph);
     this._ph = null;
     super._onClosed();
