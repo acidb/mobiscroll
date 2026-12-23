@@ -30,6 +30,11 @@
       border-radius: 0 0 0.75em 0.75em;
     }
 
+    &.mbsc-popup-body-left,
+    &.mbsc-popup-body-right {
+      border-radius: 0;
+    }
+
     &.mbsc-popup-header {
       font-size: 1.5em;
       font-weight: 400;

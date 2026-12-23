@@ -2,7 +2,7 @@ import { IBaseEvent, IBaseProps } from '../../base';
 import { PopupBase } from './popup';
 
 export type MbscPopupPredefinedButton = 'set' | 'cancel' | 'ok' | 'close';
-export type MbscPopupDisplay = 'center' | 'bottom' | 'top' | 'anchored' | 'inline' | 'bubble';
+export type MbscPopupDisplay = 'center' | 'bottom' | 'top' | 'left' | 'right' | 'anchored' | 'inline' | 'bubble';
 export type MbscPopupCloseEventSource = MbscPopupPredefinedButton | 'overlay' | 'esc' | 'scroll';
 
 export interface MbscPopupButton {
@@ -77,8 +77,6 @@ export interface MbscPopupOptions extends IBaseProps<MbscPopupOptions> {
   /** @hidden */
   activeElm?: HTMLElement | string;
   /** @hidden */
-  anchorAlign?: 'start' | 'end' | 'center';
-  /** @hidden */
   arrowOffset?: number;
   /** @hidden */
   buttonVariant?: 'standard' | 'flat' | 'outline';
@@ -86,8 +84,6 @@ export interface MbscPopupOptions extends IBaseProps<MbscPopupOptions> {
   closeOnScroll?: boolean;
   /** @hidden */
   disableLeftRight?: boolean;
-  /** @hidden */
-  focusElm?: any;
   /**
    * @hidden
    * Set the popup as active modal
@@ -105,16 +101,24 @@ export interface MbscPopupOptions extends IBaseProps<MbscPopupOptions> {
    */
   anchor?: HTMLElement;
   /**
+   * Specifies how the popup lines up with the [anchor](#opt-anchor) element, if [display](#opt-display) is set to `'anchored'`:
+   * `'start'` aligns their start edges, `'end'` their end edges, and `'center'` centers the popup on the anchor.
+   * @defaultValue 'center'
+   */
+  anchorAlign?: 'start' | 'end' | 'center';
+  /**
    * Animation to use when the component is opened or closed, if [display](#opt-display) is not set to `'inline'`.
    * Possible values:
    * - `'pop'`
    * - `'slide-down'`
    * - `'slide-up'`
+   * - `'slide-left'` (from 6.4.0)
+   * - `'slide-right'` (from 6.4.0)
    *
    * If `false`, the animation is turned off.
    * @defaultValue undefined
    */
-  animation?: 'pop' | 'slide-down' | 'slide-up' | boolean;
+  animation?: 'pop' | 'slide-down' | 'slide-up' | 'slide-left' | 'slide-right' | boolean;
   /**
    * Specifies the accessible name of the popup.
    * @defaultValue undefined
@@ -197,12 +201,27 @@ export interface MbscPopupOptions extends IBaseProps<MbscPopupOptions> {
    * - `'anchored'` - The component appears positioned to the element defined by the [anchor](#opt-anchor) option.
    * - `'top'` - The component appears docked to the top of the viewport.
    * - `'bottom'` - The component appears docked to the bottom of the viewport.
+   * - `'left'` - The component appears as a side panel docked to the left edge of the viewport, in full height (from 6.4.0).
+   * - `'right'` - The component appears as a side panel docked to the right edge of the viewport, in full height (from 6.4.0).
+   *
+   * A `'left'` or `'right'` panel slides in from its edge and shows on top of the page content, it doesn't push it aside.
+   * Its width is set by the [width](#opt-width) option, limited by [maxWidth](#opt-maxWidth) and the viewport:
+   * on a screen narrower than the width it takes the full width.
+   * The [height](#opt-height) and [maxHeight](#opt-maxHeight) options don't apply to it.
+   * To show it at the bottom on small screens, use the [responsive](#opt-responsive) option.
    *
    * The default display mode depends on the [theme](#opt-theme), it defaults to `'bottom'` for the iOS theme and
    * to `'center'` for all other themes.
    * @defaultValue undefined
    */
   display?: MbscPopupDisplay;
+  /**
+   * An element outside the popup that the user keeps working with while the popup is open, for example the search input
+   * that opens it. Clicking or focusing it does not close the popup or pull the focus back into it, and the focus returns
+   * to it when the popup closes.
+   * @defaultValue undefined
+   */
+  focusElm?: any;
   /**
    * If `true`, after closing the popup the focus will be moved to the last focused element
    * before the popup was opened.

@@ -74,6 +74,16 @@ export interface MbscStepperOptions extends IBaseProps {
   /** @hidden */
   responsive?: any;
 
-  /** @hidden */
-  onChange?: any;
+  // #region Events
+
+  /**
+   * @event
+   * Triggered when the value of the stepper changes.
+   * @param event The change event of the underlying input element.
+   * @option react
+   * @option vue
+   */
+  onChange?: (event: any) => void;
+
+  // #endregion Events
 }

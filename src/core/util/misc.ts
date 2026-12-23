@@ -195,11 +195,16 @@ export function arrayContentEquals(arr1: any[], arr2: any[]) {
  * Like setTimeout, but only for Angular, otherwise calls the function instantly.
  * @param inst The component instance.
  * @param cb The callback function.
+ * @param microtask Defer with a microtask: it also runs after the change detection, but before the paint.
  */
-export function ngSetTimeout(inst: any, cb: () => void) {
+export function ngSetTimeout(inst: any, cb: () => void, microtask?: boolean) {
   if (inst._cdr) {
     // It's an Angular component
-    setTimeout(cb);
+    if (microtask) {
+      Promise.resolve().then(cb);
+    } else {
+      setTimeout(cb);
+    }
   } else {
     cb();
   }

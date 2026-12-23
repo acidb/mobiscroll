@@ -50,6 +50,17 @@
       .mbsc-popup-body-top-full {
         border-radius: 0 0 0.25em 0.25em;
       }
+
+      .mbsc-popup-body-left,
+      .mbsc-popup-body-right {
+        border-radius: 0;
+      }
+    }
+
+    // No scroll fade: the legacy themes (pre-v6 look) don't set --mbsc-popup-bg-color, its color
+    &.mbsc-popup-content::before,
+    &.mbsc-popup-content::after {
+      content: none;
     }
   }
 

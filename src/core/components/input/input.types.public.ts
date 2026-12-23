@@ -10,10 +10,25 @@ import { IBaseProps } from '../../base';
  */
 export interface MbscInputOptions extends IBaseProps {
   /**
+   * Specifies the initial value of an uncontrolled input.
+   * Use the [value](#opt-value) option to control the value.
+   * @defaultValue undefined
+   * @option react
+   */
+  defaultValue?: string;
+  /**
    * Specifies the disabled state of the input.
    * @defaultValue false
    */
   disabled?: boolean;
+  /**
+   * If `true`, a down arrow icon is displayed at the end of the input, as on a dropdown.
+   * Useful when the input opens a picker, such as a [Select](../select/api).
+   * @defaultValue false
+   * @option javascript
+   * @option jquery
+   */
+  dropdown?: boolean;
   /**
    * Specifies the icon which will be displayed at the end of the input.
    * Use the [startIcon](#opt-startIcon) option for specifying an icon at the start.
@@ -79,15 +94,31 @@ export interface MbscInputOptions extends IBaseProps {
    * @defaultValue undefined
    */
   startIcon?: string;
+  /**
+   * If `true`, the value of the input is displayed as tags (chips).
+   *
+   * Use it on the input of a [Select](../select/api) with [multiple selection](../select/api#opt-selectMultiple):
+   * each selected value is displayed as a tag. Pass the input to the Select with the
+   * [inputElement](../select/api#opt-inputElement) option.
+   * @defaultValue false
+   * @option javascript
+   * @option jquery
+   */
+  tags?: boolean;
+  /**
+   * Specifies the value of the input.
+   * When set, the input is controlled: its value changes only when this option is updated,
+   * e.g. from a change event handler.
+   * Use the [defaultValue](#opt-defaultValue) option to specify the initial value of an uncontrolled input.
+   * @defaultValue undefined
+   * @option react
+   */
+  value?: string;
 
   // #region Hidden options
 
   /** @hidden */
   clearIcon?: string;
-  /** @hidden */
-  defaultValue?: string;
-  /** @hidden */
-  dropdown?: boolean;
   /** @hidden */
   dropdownIcon?: string;
   /** @hidden */
@@ -125,11 +156,7 @@ export interface MbscInputOptions extends IBaseProps {
   /** @hidden */
   startIconSvg?: string;
   /** @hidden */
-  tags?: boolean;
-  /** @hidden */
   type?: string;
-  /** @hidden */
-  value?: string;
 
   // Native input options
 
@@ -163,8 +190,6 @@ export interface MbscInputOptions extends IBaseProps {
   step?: number;
 
   /** @hidden */
-  onChange?: any;
-  /** @hidden */
   onClick?: any;
   /** @hidden */
   onFocus?: any;
@@ -172,6 +197,18 @@ export interface MbscInputOptions extends IBaseProps {
   onInput?: any; // Needed for Preact
 
   // #endregion Hidden options
+
+  // #region Events
+
+  /**
+   * @event
+   * Triggered when the value of the input changes.
+   * @param event The change event of the underlying native element.
+   * @option react
+   */
+  onChange?: (event: any) => void;
+
+  // #endregion Events
 }
 
 /**
@@ -182,9 +219,13 @@ export interface MbscInputOptions extends IBaseProps {
  */
 export interface MbscDropdownOptions extends MbscInputOptions {
   /** @hidden */
+  dropdown?: boolean;
+  /** @hidden */
   placeholder?: string;
   /** @hidden */
   passwordToggle?: boolean;
+  /** @hidden */
+  tags?: boolean;
 }
 
 /**
@@ -203,5 +244,9 @@ export interface MbscTextareaOptions extends MbscInputOptions {
   rows?: number;
 
   /** @hidden */
+  dropdown?: boolean;
+  /** @hidden */
   passwordToggle?: boolean;
+  /** @hidden */
+  tags?: boolean;
 }

@@ -25,6 +25,11 @@
       border-radius: 0 0 0.5em 0.5em;
     }
 
+    &.mbsc-popup-body-left,
+    &.mbsc-popup-body-right {
+      border-radius: 0;
+    }
+
     &.mbsc-popup-arrow {
       width: 1em;
       height: 1em;

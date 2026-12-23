@@ -88,6 +88,46 @@
     }
   }
 
+  @keyframes mbsc-slide-left-in {
+    from {
+      transform: translateX(100%);
+    }
+
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes mbsc-slide-left-out {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes mbsc-slide-right-in {
+    from {
+      transform: translateX(-100%);
+    }
+
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes mbsc-slide-right-out {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-100%);
+    }
+  }
+
   .mbsc-popup-open-ios {
     overflow: hidden;
     position: absolute;
@@ -163,6 +203,15 @@
     border-top-width: var(--mbsc-safe-top);
   }
 
+  // The open side keeps clear of the safe area, when the panel is as wide as the viewport
+  .mbsc-popup-wrapper-left {
+    border-right-width: var(--mbsc-safe-right);
+  }
+
+  .mbsc-popup-wrapper-right {
+    border-left-width: var(--mbsc-safe-left);
+  }
+
   .mbsc-popup-wrapper-anchored {
     border-width: 0 var(--mbsc-safe-right) var(--mbsc-safe-bottom) var(--mbsc-safe-left);
   }
@@ -221,6 +270,18 @@
   .mbsc-popup-top {
     width: 100%;
     top: 0;
+  }
+
+  // Side panels: auto margins and not justify-content, because the wrapper is `direction: rtl` in RTL mode.
+  // With fullScreen the popup has the -full class instead.
+  .mbsc-popup-left,
+  .mbsc-popup-left-full {
+    margin-right: auto;
+  }
+
+  .mbsc-popup-right,
+  .mbsc-popup-right-full {
+    margin-left: auto;
   }
 
   .mbsc-popup-anchored {
@@ -350,6 +411,21 @@
     padding: 0;
   }
 
+  // After the round body, which removes the padding of the floating popups
+  .mbsc-popup-body-left,
+  .mbsc-popup-body-right {
+    padding-top: var(--mbsc-safe-top);
+    padding-bottom: var(--mbsc-safe-bottom);
+  }
+
+  .mbsc-popup-body-left {
+    padding-left: var(--mbsc-safe-left);
+  }
+
+  .mbsc-popup-body-right {
+    padding-right: var(--mbsc-safe-right);
+  }
+
   .mbsc-popup-header {
     overflow: hidden;
     text-overflow: ellipsis;
@@ -430,6 +506,22 @@
     animation: mbsc-slide-down-out 200ms cubic-bezier(0.4, 0, 1, 1) forwards;
   }
 
+  .mbsc-popup-slide-left-in {
+    animation: mbsc-slide-left-in 250ms cubic-bezier(0, 0, 0.2, 1);
+  }
+
+  .mbsc-popup-slide-left-out {
+    animation: mbsc-slide-left-out 200ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  }
+
+  .mbsc-popup-slide-right-in {
+    animation: mbsc-slide-right-in 250ms cubic-bezier(0, 0, 0.2, 1);
+  }
+
+  .mbsc-popup-slide-right-out {
+    animation: mbsc-slide-right-out 200ms cubic-bezier(0.4, 0, 1, 1) forwards;
+  }
+
   /* Desktop styling */
 
   .mbsc-popup-round {
@@ -447,6 +539,22 @@
 
     .mbsc-popup-slide-down-out {
       animation-name: mbsc-slide-down-out, mbsc-fade-out;
+    }
+
+    .mbsc-popup-slide-left-in {
+      animation-name: mbsc-slide-left-in, mbsc-fade-in;
+    }
+
+    .mbsc-popup-slide-left-out {
+      animation-name: mbsc-slide-left-out, mbsc-fade-out;
+    }
+
+    .mbsc-popup-slide-right-in {
+      animation-name: mbsc-slide-right-in, mbsc-fade-in;
+    }
+
+    .mbsc-popup-slide-right-out {
+      animation-name: mbsc-slide-right-out, mbsc-fade-out;
     }
 
     .mbsc-popup-top,
