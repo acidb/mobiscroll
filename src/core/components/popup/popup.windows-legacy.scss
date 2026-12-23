@@ -62,6 +62,12 @@
     &.mbsc-popup-button.mbsc-button-flat {
       margin: 0;
     }
+
+    // No scroll fade: the legacy themes (pre-v6 look) don't set --mbsc-popup-bg-color, its color
+    &.mbsc-popup-content::before,
+    &.mbsc-popup-content::after {
+      content: none;
+    }
   }
 
   @include colors.mbsc-windows-legacy-popup('windows-legacy', windows-legacy.$mbsc-windows-colors);

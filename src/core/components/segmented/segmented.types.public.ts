@@ -78,6 +78,17 @@ export interface MbscSegmentedOptions extends IBaseProps {
    * @defaultValue undefined
    */
   startIcon?: any;
+  /**
+   * Specifies the value of the segmented button, which identifies it in its segmented group.
+   * The value of the group is the value of the checked segmented button, or, when the group's `select` option is `'multiple'`,
+   * an array of the values of the checked segmented buttons.
+   * If not set, a generated id is used.
+   * @defaultValue undefined
+   * @option react
+   * @option angular
+   * @option vue
+   */
+  value?: any;
 
   /** @hidden */
   endIconSrc?: string;
@@ -101,8 +112,6 @@ export interface MbscSegmentedOptions extends IBaseProps {
   startIconSrc?: string;
   /** @hidden */
   startIconSvg?: string;
-  /** @hidden */
-  value?: any;
 
   /** @hidden */
   onChange?: any;

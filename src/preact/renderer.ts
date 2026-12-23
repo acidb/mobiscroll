@@ -267,6 +267,14 @@ export function createComponent(Component: any, elm: HTMLElement, initOpt?: any,
   return inst;
 }
 
+/**
+ * Returns the instance of the component initialized on an element.
+ * Pass the element itself, not a selector.
+ * @param elm The element the component was initialized on.
+ * @param formControl When `true`, returns the form control's instance (for example the Mobiscroll input)
+ * when two components are initialized on the same element, such as an input and a datepicker.
+ * Otherwise returns the main component's instance (the datepicker).
+ */
 export function getInst<T>(elm: HTMLElement, formControl?: boolean): T {
   return formControl ? (elm as any).__mbscFormInst : (elm as any).__mbscInst;
 }

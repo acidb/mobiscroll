@@ -92,6 +92,13 @@ export function getAutoTheme() {
   return autoTheme || firstTheme;
 }
 
+/**
+ * Sets options globally, for every component on the page, for example the theme and the locale.
+ * It can be called on the initial page load or any time later: the components already on the page are updated
+ * with the new options, and the components created later use them too.
+ * A component's own options override the global ones.
+ * @param local The options to set globally.
+ */
 export function setOptions(local: Partial<MbscOptions> & { [other: string]: any }): void {
   for (const k of Object.keys(local)) {
     (options as any)[k] = local[k];

@@ -106,7 +106,9 @@
 
     &.mbsc-popup-buttons-anchored,
     &.mbsc-popup-buttons-top,
-    &.mbsc-popup-buttons-bottom {
+    &.mbsc-popup-buttons-bottom,
+    &.mbsc-popup-buttons-left,
+    &.mbsc-popup-buttons-right {
       padding: 0 0.25em;
     }
 
@@ -188,6 +190,17 @@
       .mbsc-popup-body-top-full {
         border-radius: 0 0 0.75em 0.75em;
       }
+
+      .mbsc-popup-body-left,
+      .mbsc-popup-body-right {
+        border-radius: 0;
+      }
+    }
+
+    // No scroll fade: the legacy themes (pre-v6 look) don't set --mbsc-popup-bg-color, its color
+    &.mbsc-popup-content::before,
+    &.mbsc-popup-content::after {
+      content: none;
     }
   }
 

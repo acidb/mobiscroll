@@ -207,6 +207,7 @@ export class PopupBase extends BaseComponent<MbscPopupOptions, MbscPopupState> {
   private _contextChanged?: boolean;
   private _doc?: Document;
   private _hasWidth?: boolean;
+  private _isSide?: boolean;
   private _lastFocus = +new Date();
   private _lock?: boolean;
   private _maxHeight!: number;
@@ -441,7 +442,8 @@ export class PopupBase extends BaseComponent<MbscPopupOptions, MbscPopupState> {
     this._vpWidth = Math.min(wrapper.clientWidth, hasContext ? Infinity : this._win!.innerWidth);
     this._vpHeight = Math.min(wrapper.clientHeight, hasContext ? Infinity : this._win!.innerHeight);
     this._maxWidth = this._limitator!.offsetWidth;
-    this._maxHeight = this.s.maxHeight !== UNDEFINED || this._vpWidth < 768 || this._vpHeight < 672 ? this._limitator!.offsetHeight : 640;
+    this._maxHeight =
+      this.s.maxHeight !== UNDEFINED || this._isSide || this._vpWidth < 768 || this._vpHeight < 672 ? this._limitator!.offsetHeight : 640;
     // TODO: this._round = this.s.touchUi === false || (this._popup.offsetWidth < this._vpWidth && this._vpWidth > this._maxWidth);
     this._round = true;
 
@@ -672,6 +674,7 @@ export class PopupBase extends BaseComponent<MbscPopupOptions, MbscPopupState> {
     const hasPos = display === 'anchored';
     const isModal = display !== 'inline';
     const isFullScreen = s.fullScreen && isModal;
+    const isSide = display === 'left' || display === 'right';
     const isOpen = isModal ? (s.isOpen === UNDEFINED ? state.isOpen : s.isOpen) : false;
 
     if (
@@ -685,13 +688,14 @@ export class PopupBase extends BaseComponent<MbscPopupOptions, MbscPopupState> {
       this._shouldPosition = true;
     }
 
+    this._isSide = isSide;
     this._limits = {
-      maxHeight: addPixel(s.maxHeight),
+      maxHeight: isSide ? '' : addPixel(s.maxHeight),
       maxWidth: addPixel(s.maxWidth),
     };
 
     this._style = {
-      height: isFullScreen ? '100%' : addPixel(s.height),
+      height: isFullScreen || isSide ? '100%' : addPixel(s.height),
       left: hasPos && state.modalLeft ? state.modalLeft + 'px' : '',
       maxHeight: addPixel(this._maxHeight || s.maxHeight),
       maxWidth: addPixel(this._maxWidth || s.maxWidth),
@@ -713,6 +717,12 @@ export class PopupBase extends BaseComponent<MbscPopupOptions, MbscPopupState> {
           break;
         case 'top':
           this._animation = 'slide-down';
+          break;
+        case 'left':
+          this._animation = 'slide-right';
+          break;
+        case 'right':
+          this._animation = 'slide-left';
           break;
         default:
           this._animation = 'pop';

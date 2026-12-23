@@ -5,7 +5,7 @@ export interface INotificationOptions<T> {
    * Animation to use when the component is opened or closed.
    * @defaultValue undefined
    */
-  animation?: 'pop' | 'slide-down' | 'slide-up' | boolean;
+  animation?: 'pop' | 'slide-down' | 'slide-up' | 'slide-left' | 'slide-right' | boolean;
   /**
    * Specifies the DOM element in which the notification is rendered and positioned.
    * Can be a selector string or a DOM element.

@@ -10,6 +10,11 @@ Each product adheres to [Semantic Versioning](https://semver.org/).
 
 ## Mobiscroll UI
 
+### [6.4.0] - 2026-12-22
+
+Drag and drop in the multi-month and year views, area selection in the Scheduler and Timeline, side panels for popups and pickers, a framed inline Datepicker, compact Timeline rows, and safer calendar integration, with Eventcalendar, Timeline, Datepicker and Select fixes.
+[Full release notes](https://mobiscroll.com/releases#v6.4.0).
+
 ### [6.3.1] - 2026-12-11
 
 Safer rendering of event data, fixes for recurrence and step settings that froze the page, faster rendering of long events, and TypeScript typings, Timeline `renderCell`, and Angular `[formField]` and `defaultSelectedDate` fixes.

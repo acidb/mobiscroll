@@ -183,7 +183,7 @@ export class MbscPopup extends PopupBase {
   public anchorAlign?: 'start' | 'end' | 'center';
 
   @Input()
-  public animation?: 'pop' | 'slide-down' | 'slide-up' | boolean;
+  public animation?: 'pop' | 'slide-down' | 'slide-up' | 'slide-left' | 'slide-right' | boolean;
 
   @Input()
   public ariaLabel?: string;
